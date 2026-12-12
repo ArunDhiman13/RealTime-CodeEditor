@@ -1,0 +1,43 @@
+
+.space-background {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #210a5a 0%, #1a0505 50%, #050000 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+
+  /* Glow */
+  box-shadow: 0 0 6px white, 0 0 12px white;
+
+  /* Animation */
+  animation: blink 1.5s infinite ease-in-out;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+
+/* Blinking animation */
+@keyframes blink {
+  0% { transform: scale(0.8); opacity: 0.3; }
+  50% { transform: scale(1.8); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.3; }
+}
+
+/* Login card stays on top */
+.login-card {
+  position: relative;
+  z-index: 10;
+}
